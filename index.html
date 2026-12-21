@@ -1,0 +1,478 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171019">
+<title>PINKLOCK ♡</title>
+
+<style>
+:root{
+ --bg:#171019;
+ --surface:#211923;
+ --surface2:#2b202d;
+ --border:#483449;
+ --pink:#f47dbb;
+ --pink2:#ffb4d8;
+ --light:#ffe4f1;
+ --text:#fff4fa;
+ --muted:#b9a8b7;
+ --green:#9de3c0;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:
+ radial-gradient(ellipse at 85% 0%,#57304755,transparent 35%),
+ radial-gradient(ellipse at 0% 100%,#49304733,transparent 35%),
+ var(--bg);
+ color:var(--text);
+ font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+ min-height:100vh;
+}
+button,input{font:inherit}
+button{ -webkit-tap-highlight-color:transparent }
+.shell{max-width:1450px;margin:auto;padding:27px}
+header{
+ display:flex;align-items:center;justify-content:space-between;
+ margin-bottom:30px;
+}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{
+ width:57px;height:57px;border-radius:19px;
+ background:linear-gradient(145deg,#ffb7d8,#df64a7);
+ color:#3b1830;
+ display:grid;place-items:center;font-size:29px;
+ box-shadow:0 9px 28px #f47dbb35;
+}
+.brand h1{font-size:25px;letter-spacing:2px;margin:0}
+.brand small{
+ display:block;color:var(--pink2);font-size:10px;
+ letter-spacing:3px;margin-top:5px;font-weight:800;
+}
+.header-right{display:flex;align-items:center;gap:10px}
+.pill{
+ border:1px solid #a75c86;color:var(--pink2);
+ border-radius:30px;padding:9px 15px;
+ font-size:10px;font-weight:900;letter-spacing:1.5px;
+}
+.layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:22px}
+.sidebar,.panel{
+ background:linear-gradient(145deg,#261d29,#1e1721);
+ border:1px solid var(--border);border-radius:21px;
+}
+.sidebar{padding:20px;height:max-content;position:sticky;top:20px}
+.eyebrow{
+ color:var(--pink2);font-size:10px;font-weight:900;
+ letter-spacing:2px;margin:0 0 18px;
+}
+.nav{display:flex;flex-direction:column;gap:8px}
+.nav button{
+ position:relative;background:transparent;border:0;
+ color:var(--muted);border-radius:13px;
+ padding:14px;text-align:left;font-weight:700;
+ cursor:pointer;transition:background .25s,color .25s,transform .25s;
+}
+.nav button:hover{background:#493044;color:white;transform:translateX(3px)}
+.nav button.active{
+ background:linear-gradient(100deg,#713a59,#4a2b43);
+ color:#fff3fa;
+ box-shadow:0 5px 20px #f47dbb12;
+}
+.nav button.active:before{
+ content:"";position:absolute;left:0;top:25%;height:50%;
+ width:3px;background:var(--pink2);border-radius:5px;
+}
+main{min-width:0}
+.page{animation:pageIn .32s ease both}
+@keyframes pageIn{
+ from{opacity:0;transform:translateY(9px)}
+ to{opacity:1;transform:translateY(0)}
+}
+h2{font-size:34px;margin:5px 0 8px;letter-spacing:-.8px}
+.subtitle{color:var(--muted);margin:0 0 25px;line-height:1.5}
+.panel{padding:23px;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{
+ background:linear-gradient(145deg,#302332,#251c29);
+ border:1px solid #513b4e;border-radius:16px;
+ padding:18px;margin-bottom:13px;
+}
+.card h3{color:var(--pink2);margin:0 0 9px;font-size:16px}
+.card p,.card li{color:#cbb9c9;font-size:14px;line-height:1.65}
+.card ol{padding-left:20px}
+.setting{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:15px;padding:15px 0;border-bottom:1px solid #493348;
+}
+.setting p{color:var(--muted);font-size:12px;margin:5px 0 0}
+.switch{
+ width:54px;height:31px;border:0;border-radius:30px;
+ background:#554957;padding:4px;cursor:pointer;flex-shrink:0;
+ transition:background .2s;
+}
+.switch:after{
+ content:"";display:block;width:23px;height:23px;
+ background:white;border-radius:50%;transition:transform .2s;
+}
+.switch.on{background:var(--pink)}
+.switch.on:after{transform:translateX(23px)}
+.rangehead{display:flex;justify-content:space-between;margin:23px 0 10px;gap:10px}
+.rangehead span{color:var(--pink2);font-weight:bold}
+input[type=range]{width:100%;accent-color:var(--pink)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.primary,.secondary{
+ border:0;border-radius:13px;padding:13px 18px;
+ font-weight:800;cursor:pointer;
+ transition:transform .2s,filter .2s,background .2s;
+}
+.primary{
+ background:linear-gradient(110deg,#ed80b7,#c95796);
+ color:white;box-shadow:0 6px 18px #e87bb52a;
+}
+.secondary{background:#382a3d;color:white;border:1px solid #63465d}
+.primary:hover,.secondary:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.primary:active,.secondary:active{transform:scale(.97)}
+.note{
+ background:#302332;border:1px solid #62425a;
+ border-radius:14px;padding:15px;color:#d7c3d3;
+ font-size:13px;line-height:1.6;margin-top:18px;
+}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:20px 0}
+.stat{
+ background:#2a202d;border:1px solid #483449;
+ border-radius:13px;padding:14px;
+}
+.stat label{display:block;color:var(--muted);font-size:10px;font-weight:bold;margin-bottom:7px}
+.stat b{font-size:16px}
+.sim{
+ height:270px;border-radius:16px;
+ background-color:#17111b;
+ background-image:linear-gradient(#453347 1px,transparent 1px),linear-gradient(90deg,#453347 1px,transparent 1px);
+ background-size:38px 38px;
+ display:grid;place-items:center;overflow:hidden;
+}
+.ring{
+ width:170px;height:170px;border:1px solid #b88ba9;
+ border-radius:50%;display:grid;place-items:center;
+}
+.cross{
+ width:33px;height:33px;border:3px solid var(--pink);
+ border-radius:50%;box-shadow:0 0 20px var(--pink);
+}
+.sim.hidden .ring{display:none}
+.log{
+ background:#17111b;border:1px solid #493449;
+ border-radius:14px;padding:16px;white-space:pre-wrap;
+ overflow-wrap:anywhere;min-height:130px;
+ font:12px/1.8 ui-monospace,monospace;color:#e4cddd;
+}
+.colorrow{display:flex;gap:12px;flex-wrap:wrap}
+.colorrow button{
+ width:40px;height:40px;border-radius:50%;
+ border:2px solid #fff;cursor:pointer;
+ transition:transform .2s;
+}
+.colorrow button:hover{transform:scale(1.13)}
+.support{
+ background:linear-gradient(130deg,#573044,#342233);
+ border:1px solid #a75c86;border-radius:17px;
+ padding:20px;margin-top:15px;
+}
+.support h3{margin:0 0 7px;color:#ffb4d8}
+.support p{color:#e0cbdc;font-size:13px;line-height:1.5}
+.support .username{
+ padding:12px;background:#211923;border-radius:10px;
+ color:#ffb4d8;font-weight:bold;margin:12px 0;
+ overflow-wrap:anywhere;
+}
+.hidden{display:none!important}
+.muted{color:var(--muted);font-size:13px;line-height:1.6}
+@media(max-width:850px){
+ .layout{grid-template-columns:1fr}
+ .sidebar{position:static;padding:12px}
+ .nav{display:grid;grid-template-columns:repeat(3,1fr)}
+ .nav button{text-align:center;padding:12px 4px;font-size:12px}
+ .grid{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+ .shell{padding:14px}
+ .logo{width:46px;height:46px;border-radius:15px}
+ .brand h1{font-size:20px}
+ .brand small{font-size:8px}
+ .pill{font-size:8px;padding:8px}
+ .panel{padding:16px}
+ h2{font-size:28px}
+ .nav{grid-template-columns:repeat(2,1fr)}
+ .stats{grid-template-columns:1fr 1fr}
+ .stat:last-child{grid-column:1/-1}
+ .sim{height:220px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+
+<body>
+<div class="shell">
+<header>
+ <div class="brand">
+  <div class="logo">♡</div>
+  <div><h1>PINKLOCK</h1><small>YOUR PERSONAL TESTING SPACE</small></div>
+ </div>
+ <div class="header-right"><div class="pill">♡ LOCAL DEMO</div></div>
+</header>
+
+<div class="layout">
+<aside class="sidebar">
+ <p class="eyebrow">♡ &nbsp; YOUR WORKSPACE</p>
+ <nav class="nav">
+  <button class="active" data-page="overview">♡ &nbsp; Overview</button>
+  <button data-page="aim">✧ &nbsp; Aim Assist</button>
+  <button data-page="visuals">◉ &nbsp; Visuals</button>
+  <button data-page="logs">☷ &nbsp; Activity Logs</button>
+  <button data-page="help">♡ &nbsp; Help & Support</button>
+ </nav>
+ <div class="note">Made with ♡<br><span class="muted">PINKLOCK local prototype</span></div>
+</aside>
+
+<main>
+
+<section id="overview" class="page">
+ <h2>Welcome back ♡</h2>
+ <p class="subtitle">Your PINKLOCK space is ready. Here's your current setup.</p>
+ <div class="grid">
+  <div class="panel">
+   <p class="eyebrow">YOUR DASHBOARD</p>
+   <div class="stats">
+    <div class="stat"><label>DEMO STATUS</label><b id="overviewStatus">Idle</b></div>
+    <div class="stat"><label>SILENT MODE</label><b id="overviewSilent">ON</b></div>
+    <div class="stat"><label>INDICATOR</label><b id="overviewIndicator">OFF</b></div>
+   </div>
+   <button class="primary" onclick="showPage('aim')">Open settings →</button>
+  </div>
+  <div class="panel">
+   <p class="eyebrow">A LITTLE NOTE</p>
+   <h3>Welcome to your space ✧</h3>
+   <p class="muted">Use the menu to explore your settings, personalize the visual style, and find help whenever you need it.</p>
+   <div class="note">Your settings are interactive in this local demonstration. ♡</div>
+  </div>
+ </div>
+</section>
+
+<section id="aim" class="page hidden">
+ <h2>Aim Assist ✧</h2>
+ <p class="subtitle">Adjust the settings for your local tracking simulation.</p>
+ <div class="grid">
+  <div class="panel">
+   <p class="eyebrow">SIMULATION SETTINGS</p>
+   <div class="setting"><div><b>Camera tracking</b><p>Enable the local demo.</p></div><button class="switch on" data-setting="tracking"></button></div>
+   <div class="setting"><div><b>Show target indicator</b><p>Show the simulator marker.</p></div><button class="switch" data-setting="indicator"></button></div>
+   <div class="setting"><div><b>Auto-switch demo targets</b><p>Cycle through simulated targets.</p></div><button class="switch" data-setting="autoswitch"></button></div>
+   <div class="setting"><div><b>Silent Mode</b><p>Hide visible simulator graphics.</p></div><button class="switch on" data-setting="silent"></button></div>
+   <div class="rangehead"><b>Maximum demo range</b><span id="rangeValue">150 studs</span></div>
+   <input type="range" id="range" min="25" max="300" value="150">
+   <div class="rangehead"><b>Tracking smoothness</b><span id="smoothValue">18%</span></div>
+   <input type="range" id="smooth" min="1" max="100" value="18">
+   <div class="actions">
+    <button class="primary" id="start">▶ Start local demo</button>
+    <button class="secondary" id="stop">■ Stop</button>
+   </div>
+  </div>
+  <div class="panel">
+   <p class="eyebrow">SIMULATOR PREVIEW ♡</p>
+   <div class="sim hidden" id="sim"><div class="ring"><div class="cross"></div></div></div>
+   <div class="stats">
+    <div class="stat"><label>DEMO TARGET</label><b id="target">None</b></div>
+    <div class="stat"><label>DEMO RANGE</label><b id="distance">—</b></div>
+    <div class="stat"><label>STATUS</label><b id="status">Idle</b></div>
+   </div>
+   <p class="muted">Visual-only simulation. No live game targeting.</p>
+  </div>
+ </div>
+ <div class="note">♡ PINKLOCK is a standalone interface prototype. It does not connect to Roblox, inject code, target players, or redirect shots.</div>
+</section>
+
+<section id="visuals" class="page hidden">
+ <h2>Visuals ♡</h2>
+ <p class="subtitle">Make your simulator feel like your own.</p>
+ <div class="grid">
+  <div class="panel">
+   <p class="eyebrow">APPEARANCE SETTINGS</p>
+   <div class="setting"><div><b>Show target graphics</b><p>Use the target indicator setting.</p></div><button class="switch" data-setting="indicator"></button></div>
+   <div class="setting"><div><b>Show background grid</b><p>Display the simulator grid.</p></div><button class="switch on" data-setting="grid"></button></div>
+   <p class="eyebrow" style="margin-top:25px">ACCENT COLORS</p>
+   <div class="colorrow">
+    <button style="background:#f47dbb" data-color="#f47dbb" aria-label="Pink"></button>
+    <button style="background:#bd8af4" data-color="#bd8af4" aria-label="Lavender"></button>
+    <button style="background:#8bc8f2" data-color="#8bc8f2" aria-label="Blue"></button>
+    <button style="background:#f18c8c" data-color="#f18c8c" aria-label="Coral"></button>
+   </div>
+  </div>
+  <div class="panel">
+   <p class="eyebrow">LIVE PREVIEW</p>
+   <div class="sim hidden" id="visualPreview"><div class="ring"><div class="cross"></div></div></div>
+   <p class="muted">Your selected accent color is reflected in the preview.</p>
+  </div>
+ </div>
+</section>
+
+<section id="logs" class="page hidden">
+ <h2>Activity Logs ☷</h2>
+ <p class="subtitle">A little history of what you've changed during this session.</p>
+ <div class="panel">
+  <p class="eyebrow">RECENT ACTIVITY</p>
+  <div class="log" id="log">PINKLOCK initialized ♡</div>
+  <div class="actions"><button class="secondary" id="clearLog">Clear activity history</button></div>
+ </div>
+</section>
+
+<section id="help" class="page hidden">
+ <h2>Help & Support ♡</h2>
+ <p class="subtitle">Everything you need to get started on your devices.</p>
+ <div class="grid">
+  <div class="panel">
+   <p class="eyebrow">MAC & MACBOOK</p>
+   <div class="card">
+    <h3>Using PINKLOCK</h3>
+    <ol>
+     <li>Open the PINKLOCK website in Safari or Chrome.</li>
+     <li>Choose a section from the left navigation.</li>
+     <li>Adjust the available settings.</li>
+     <li>Refresh the browser if you update the website code.</li>
+    </ol>
+   </div>
+   <div class="card">
+    <h3>Editing the website</h3>
+    <p>Open index.html in VS Code. Press Cmd + S to save changes, then refresh the browser.</p>
+   </div>
+  </div>
+  <div class="panel">
+   <p class="eyebrow">IPHONE & IOS</p>
+   <div class="card">
+    <h3>Add to Home Screen</h3>
+    <ol>
+     <li>Publish PINKLOCK using HTTPS hosting.</li>
+     <li>Open the website in Safari.</li>
+     <li>Tap the Share icon.</li>
+     <li>Choose Add to Home Screen.</li>
+     <li>Tap Add to finish.</li>
+    </ol>
+   </div>
+   <div class="card">
+    <h3>Mobile experience</h3>
+    <p>The website automatically adjusts to your iPhone screen. Scroll down to reach more controls and sections.</p>
+   </div>
+  </div>
+ </div>
+ <div class="support">
+  <h3>Need a little help? ♡</h3>
+  <p>Questions or issues with PINKLOCK? Reach out through Discord.</p>
+  <div class="username" id="discordName">Add your Discord username here</div>
+  <button class="secondary" id="copyDiscord">Copy Discord username</button>
+ </div>
+ <div class="note">iPhone home-screen installation requires PINKLOCK to be hosted online over HTTPS. The local file on your Mac cannot automatically be opened from your iPhone.</div>
+</section>
+
+</main>
+</div>
+</div>
+
+<script>
+const DISCORD_USERNAME="YOUR_DISCORD_USERNAME";
+
+const state={
+ tracking:true,indicator:false,autoswitch:false,
+ silent:true,grid:true,running:false
+};
+let logs=["PINKLOCK initialized ♡ — local demo only."];
+
+function addLog(message){
+ logs.unshift(new Date().toLocaleTimeString()+" — "+message);
+ logs=logs.slice(0,100);
+ renderLogs();
+}
+function renderLogs(){
+ const el=document.getElementById("log");
+ if(el)el.textContent=logs.join("\n");
+}
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+ const page=document.getElementById(id);
+ page.classList.remove("hidden");
+ page.style.animation="none";
+ void page.offsetWidth;
+ page.style.animation="";
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+ if(id==="logs")renderLogs();
+ update();
+}
+document.querySelectorAll(".nav button").forEach(button=>{
+ button.addEventListener("click",()=>showPage(button.dataset.page));
+});
+function update(){
+ const visible=state.indicator&&!state.silent;
+ ["sim","visualPreview"].forEach(id=>{
+  const el=document.getElementById(id);
+  el.classList.toggle("hidden",!visible);
+  el.style.backgroundImage=state.grid?
+   "linear-gradient(#453347 1px,transparent 1px),linear-gradient(90deg,#453347 1px,transparent 1px)":"none";
+ });
+ document.getElementById("status").textContent=state.running?"Running":"Idle";
+ document.getElementById("target").textContent=state.running?"Demo target A":"None";
+ document.getElementById("distance").textContent=state.running?"84 studs":"—";
+ document.getElementById("overviewStatus").textContent=state.running?"Running":"Idle";
+ document.getElementById("overviewSilent").textContent=state.silent?"ON":"OFF";
+ document.getElementById("overviewIndicator").textContent=state.indicator?"ON":"OFF";
+}
+document.querySelectorAll("[data-setting]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  const key=button.dataset.setting;
+  state[key]=!state[key];
+  document.querySelectorAll('[data-setting="'+key+'"]').forEach(b=>b.classList.toggle("on",state[key]));
+  addLog(key+" "+(state[key]?"enabled":"disabled"));
+  update();
+ });
+});
+document.getElementById("start").addEventListener("click",()=>{
+ if(!state.tracking){addLog("Enable camera tracking to start the local demo.");return}
+ state.running=true;addLog("Local demo started.");update();
+});
+document.getElementById("stop").addEventListener("click",()=>{
+ state.running=false;addLog("Local demo stopped.");update();
+});
+document.getElementById("range").addEventListener("input",e=>{
+ document.getElementById("rangeValue").textContent=e.target.value+" studs";
+});
+document.getElementById("smooth").addEventListener("input",e=>{
+ document.getElementById("smoothValue").textContent=e.target.value+"%";
+});
+document.querySelectorAll("[data-color]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.documentElement.style.setProperty("--pink",button.dataset.color);
+  addLog("Accent color changed.");
+ });
+});
+document.getElementById("clearLog").addEventListener("click",()=>{
+ logs=[];renderLogs();
+});
+document.getElementById("discordName").textContent="plasqcs";
+document.getElementById("copyDiscord").addEventListener("click",async()=>{
+ if(DISCORD_USERNAME==="YOUR_DISCORD_USERNAME"){
+  addLog("Add your Discord username to the code first.");
+  return;
+ }
+ try{
+  await navigator.clipboard.writeText(DISCORD_USERNAME);
+  addLog("Discord username copied.");
+ }catch(e){
+  addLog("Clipboard unavailable. Select the username to copy it.");
+ }
+});
+update();
+</script>
+</body>
+</html>
+
